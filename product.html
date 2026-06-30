@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LIOWOLF — المنتج</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#0f172a;--bg2:#1e293b;--bg3:#334155;--t:#f8fafc;--t2:#cbd5e1;--t3:#94a3b8;
+  --gold:#C9922A;--gold2:#F0B429;--green:#22c55e;--red:#ef4444;--br:rgba(255,255,255,.08);--radius:16px}
+body{font-family:'Tajawal',sans-serif;background:var(--bg);color:var(--t)}
+.nav{position:sticky;top:0;z-index:100;background:rgba(15,23,42,.92);backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--br);padding:0 5vw;display:flex;align-items:center;
+  justify-content:space-between;height:64px}
+.logo{font-size:20px;font-weight:900;color:var(--gold2);letter-spacing:2px;text-decoration:none}
+.back-btn{background:none;border:none;color:var(--t2);cursor:pointer;font-size:15px;
+  font-family:'Tajawal',sans-serif;font-weight:700}
+.cart-btn{background:var(--gold);color:#000;border:none;border-radius:12px;padding:8px 18px;
+  font-weight:900;cursor:pointer;font-family:'Tajawal',sans-serif;font-size:15px;
+  display:flex;align-items:center;gap:8px;position:relative}
+.cart-badge{background:var(--red);color:#fff;border-radius:99px;font-size:11px;font-weight:900;
+  width:20px;height:20px;display:none;align-items:center;justify-content:center;
+  position:absolute;top:-6px;left:-6px}
+
+.wrap{max-width:1100px;margin:0 auto;padding:40px 5vw}
+.product-layout{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+@media(max-width:720px){.product-layout{grid-template-columns:1fr}}
+
+/* PRODUCT PREVIEW */
+.product-preview{background:var(--bg2);border-radius:20px;padding:40px;
+  display:flex;align-items:center;justify-content:center;min-height:340px;
+  position:relative;overflow:hidden}
+.product-big-icon{font-size:120px;transition:.3s}
+.color-overlay{position:absolute;inset:0;opacity:.18;transition:.3s;pointer-events:none;border-radius:20px}
+
+/* PRODUCT INFO */
+.product-name{font-size:26px;font-weight:900;margin-bottom:8px}
+.product-price-range{font-size:20px;color:var(--gold2);font-weight:900;margin-bottom:24px}
+
+.label{font-size:13px;font-weight:700;color:var(--t3);text-transform:uppercase;
+  letter-spacing:.6px;margin-bottom:10px}
+
+/* COLOR SWATCHES */
+.colors-row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px}
+.csw{width:40px;height:40px;border-radius:12px;border:3px solid transparent;
+  cursor:pointer;transition:.15s;position:relative}
+.csw:hover{transform:scale(1.12)}
+.csw.active{border-color:var(--gold2);box-shadow:0 0 0 2px var(--gold)}
+.csw-tip{position:absolute;bottom:-24px;left:50%;transform:translateX(-50%);
+  background:var(--bg);color:var(--t);font-size:11px;white-space:nowrap;
+  padding:2px 8px;border-radius:6px;opacity:0;pointer-events:none;transition:.1s;z-index:5}
+.csw:hover .csw-tip{opacity:1}
+.color-name{font-size:15px;font-weight:700;margin-bottom:4px}
+.stock-info{font-size:13px;color:var(--green);margin-bottom:24px}
+
+/* SIZES */
+.sizes-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(90px,1fr));gap:8px;margin-bottom:28px}
+.size-box{background:var(--bg3);border:2px solid transparent;border-radius:12px;
+  padding:10px;text-align:center;cursor:pointer;transition:.15s}
+.size-box:hover{border-color:var(--gold)}
+.size-box.active{border-color:var(--gold2);background:rgba(201,146,42,.12)}
+.size-box.empty{opacity:.35;cursor:default}
+.size-name{font-size:14px;font-weight:700;display:block}
+.size-qty{font-size:12px;color:var(--t3);display:block;margin-top:3px}
+
+/* QTY */
+.qty-row{display:flex;align-items:center;gap:14px;margin-bottom:28px}
+.qty-btn{background:var(--bg3);border:none;color:var(--t);width:40px;height:40px;
+  border-radius:10px;font-size:20px;cursor:pointer;font-weight:900;transition:.15s}
+.qty-btn:hover{background:var(--gold);color:#000}
+.qty-val{font-size:22px;font-weight:900;width:48px;text-align:center}
+
+/* BTNS */
+.add-btn{width:100%;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#000;
+  border:none;border-radius:14px;padding:15px;font-size:17px;font-weight:900;
+  cursor:pointer;font-family:'Tajawal',sans-serif;margin-bottom:10px;transition:.2s}
+.add-btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(201,146,42,.4)}
+.custom-btn{width:100%;background:none;color:var(--t);border:1.5px solid var(--br);
+  border-radius:14px;padding:14px;font-size:16px;font-weight:700;
+  cursor:pointer;font-family:'Tajawal',sans-serif;transition:.2s}
+.custom-btn:hover{border-color:var(--gold);color:var(--gold2)}
+
+/* TOAST */
+.toast{position:fixed;bottom:30px;left:50%;transform:translateX(-50%) translateY(20px);
+  background:var(--green);color:#fff;border-radius:14px;padding:12px 28px;
+  font-size:16px;font-weight:700;opacity:0;transition:.3s;z-index:500;pointer-events:none}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <button class="back-btn" onclick="history.back()">← رجوع</button>
+  <a class="logo" href="index.html">LIOWOLF</a>
+  <button class="cart-btn" onclick="location.href='cart.html'">
+    🛒 السلة <span class="cart-badge" id="cart-badge">0</span>
+  </button>
+</nav>
+
+<div class="wrap">
+  <div id="content"><div style="text-align:center;padding:80px;color:var(--t3)">جاري التحميل...</div></div>
+</div>
+
+<div class="toast" id="toast">✓ أضيف للسلة</div>
+
+<script src="colors-ar.js"></script>
+<script src="store.js"></script>
+<script>
+cartLoad(); updateCartBadge();
+
+const params = new URLSearchParams(location.search);
+const unitName = params.get('unit') || '';
+let product    = null;
+let selColor   = null;
+let selSize    = null;
+let qty        = 1;
+
+function getProductIcon(name) {
+  if (/بولو|polo/i.test(name)) return '👔';
+  if (/تيشيرت|تي شيرت/i.test(name)) return '👕';
+  if (/بنطلون/i.test(name)) return '👖';
+  if (/جاكيت|سترة/i.test(name)) return '🧥';
+  if (/مريلة|مريله/i.test(name)) return '🦺';
+  return '🧶';
+}
+
+async function init() {
+  const products = await loadProducts();
+  product = products.find(p => p.unit === unitName);
+  if (!product) {
+    document.getElementById('content').innerHTML = '<div style="text-align:center;padding:80px;color:var(--t3)">المنتج غير موجود</div>';
+    return;
+  }
+  selColor = product.colors[0];
+  document.title = `${product.unit} — LIOWOLF`;
+  render();
+}
+
+function render() {
+  const minPrice = Math.min(...product.colors.map(c=>c.price).filter(x=>x>0));
+  const priceStr = minPrice > 0 ? `من ${minPrice.toLocaleString('ar-IQ')} د.ع` : 'السعر عند الطلب';
+
+  const colorsHtml = product.colors.map(c => `
+    <div class="csw ${c.color===selColor?.color?'active':''}" style="background:${c.hex}"
+         onclick="selectColor('${c.color}')" title="${c.color}">
+      <div class="csw-tip">${c.color}</div>
+    </div>`).join('');
+
+  const sizesHtml = selColor ? Object.entries(selColor.sizes).map(([sz,qty]) => `
+    <div class="size-box ${qty===0?'empty':''} ${sz===selSize?'active':''}"
+         onclick="${qty>0?`selectSize('${sz}')`:''}" style="${qty===0?'pointer-events:none':''}">
+      <span class="size-name">${sz.toUpperCase()}</span>
+      <span class="size-qty">${qty>0?qty+' قطعة':'نفد'}</span>
+    </div>`).join('') : '';
+
+  document.getElementById('content').innerHTML = `
+    <div class="product-layout">
+      <div>
+        <div class="product-preview">
+          <div class="color-overlay" id="color-overlay" style="background:${selColor?.hex||'#9CA3AF'}"></div>
+          <div class="product-big-icon">${getProductIcon(product.unit)}</div>
+        </div>
+      </div>
+      <div>
+        <div class="product-name">${esc(product.unit)}</div>
+        <div class="product-price-range">${priceStr}</div>
+
+        <div class="label">اللون — <span class="color-name" id="color-name">${selColor?.color||''}</span></div>
+        <div class="colors-row">${colorsHtml}</div>
+
+        <div class="label">القياس</div>
+        <div class="sizes-grid">${sizesHtml}</div>
+
+        <div class="label">الكمية</div>
+        <div class="qty-row">
+          <button class="qty-btn" onclick="changeQty(-1)">−</button>
+          <div class="qty-val" id="qty-val">1</div>
+          <button class="qty-btn" onclick="changeQty(1)">+</button>
+        </div>
+
+        <button class="add-btn" onclick="addToCart()">🛒 أضف للسلة</button>
+        <button class="custom-btn" onclick="location.href='custom.html'">🎨 تصميم خاص بالألوان</button>
+      </div>
+    </div>`;
+}
+
+function selectColor(colorName) {
+  selColor = product.colors.find(c=>c.color===colorName);
+  selSize  = null;
+  document.getElementById('color-name').textContent = colorName;
+  document.getElementById('color-overlay').style.background = selColor?.hex || '#9CA3AF';
+  document.querySelectorAll('.csw').forEach(el=>el.classList.toggle('active', el.title===colorName));
+  document.getElementById('content').querySelector('.sizes-grid').innerHTML =
+    Object.entries(selColor.sizes).map(([sz,q]) => `
+      <div class="size-box ${q===0?'empty':''} ${sz===selSize?'active':''}"
+           onclick="${q>0?`selectSize('${sz}')`:''}" style="${q===0?'pointer-events:none':''}">
+        <span class="size-name">${sz.toUpperCase()}</span>
+        <span class="size-qty">${q>0?q+' قطعة':'نفد'}</span>
+      </div>`).join('');
+}
+
+function selectSize(sz) {
+  selSize = sz;
+  document.querySelectorAll('.size-box').forEach(el=>
+    el.classList.toggle('active', el.querySelector('.size-name')?.textContent===sz.toUpperCase()));
+}
+
+function changeQty(d) {
+  qty = Math.max(1, qty + d);
+  document.getElementById('qty-val').textContent = qty;
+}
+
+function addToCart() {
+  if (!selColor) { alert('اختر اللون'); return; }
+  if (!selSize)  { alert('اختر القياس'); return; }
+  cartAdd({ unit:product.unit, color:selColor.color, size:selSize, qty, price:selColor.price||0 });
+  const t = document.getElementById('toast');
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'), 2000);
+  updateCartBadge();
+}
+
+init();
+</script>
+</body>
+</html>
